@@ -1,0 +1,43 @@
+<%- include('../partials/header', { title: 'Search Results - ShopEasy' }) %>
+
+<div class="container">
+    <div class="search-header">
+        <h1>Search Results</h1>
+        <% if (query || category !== 'all') { %>
+            <p class="search-info">
+                <% if (query) { %>Search: "<%= query %>"<% } %>
+                <% if (category !== 'all') { %> in <%= category %><% } %>
+                - Found <%= products.length %> products
+            </p>
+        <% } %>
+        <a href="/products" class="btn btn-secondary">Back to All Products</a>
+    </div>
+
+    <% if (products.length === 0) { %>
+        <div class="no-results">
+            <h2>No products found</h2>
+            <p>Try adjusting your search criteria</p>
+        </div>
+    <% } else { %>
+        <div class="products-grid">
+            <% products.forEach(product => { %>
+                <div class="product-card">
+                    <img src="<%= product.image %>" alt="<%= product.name %>" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name"><%= product.name %></h3>
+                        <p class="product-description"><%= product.description.substring(0, 100) %>...</p>
+                        <div class="product-price">$<%= product.price.toFixed(2) %></div>
+                        <div class="product-actions">
+                            <a href="/products/<%= product._id %>" class="btn btn-primary">View Details</a>
+                            <button class="btn btn-secondary add-to-cart" data-product-id="<%= product._id %>">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    <% } %>
+</div>
+
+<%- include('../partials/footer') %>

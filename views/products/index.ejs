@@ -1,0 +1,50 @@
+<%- include('../partials/header', { title: 'Products - ShopEasy' }) %>
+
+<div class="container">
+    <div class="products-header">
+        <h1>Our Products</h1>
+        <form action="/products/search" method="GET" class="search-form">
+            <input type="text" name="query" placeholder="Search products..." value="<%= query || '' %>">
+            <select name="category">
+                <option value="all">All Categories</option>
+                <option value="electronics">Electronics</option>
+                <option value="clothing">Clothing</option>
+                <option value="books">Books</option>
+                <option value="home">Home & Garden</option>
+            </select>
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <div class="products-grid">
+        <% products.forEach(product => { %>
+            <div class="product-card">
+                <img src="<%= product.image %>" alt="<%= product.name %>" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name"><%= product.name %></h3>
+                    <p class="product-description"><%= product.description.substring(0, 100) %>...</p>
+                    <div class="product-price">$<%= product.price.toFixed(2) %></div>
+                    <div class="product-actions">
+                        <a href="/products/<%= product._id %>" class="btn btn-primary">View Details</a>
+                        <button class="btn btn-secondary add-to-cart" data-product-id="<%= product._id %>">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        <% }); %>
+    </div>
+
+    <% if (totalPages > 1) { %>
+        <div class="pagination">
+            <% for (let i = 1; i <= totalPages; i++) { %>
+                <a href="?page=<%= i %>&limit=<%= limit %>" 
+                   class="page-link <%= i === currentPage ? 'active' : '' %>">
+                    <%= i %>
+                </a>
+            <% } %>
+        </div>
+    <% } %>
+</div>
+
+<%- include('../partials/footer') %>
